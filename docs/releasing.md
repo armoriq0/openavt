@@ -37,7 +37,7 @@ the next run resumes that exact version and source before selecting another vers
 
 ## One-time setup
 
-1. In [GitHub Environments](https://github.com/ketanbj/openavt/settings/environments),
+1. In [GitHub Environments](https://github.com/armoriq0/openavt/settings/environments),
    create **`pypi`**. Restrict deployment branches to **`main`**. Leave required
    reviewers and wait timers unset for unattended publishing.
 2. In your [PyPI account's Publishing settings](https://pypi.org/manage/account/publishing/),
@@ -46,12 +46,12 @@ the next run resumes that exact version and source before selecting another vers
    | Field | Value |
    | --- | --- |
    | PyPI project name | `openavt` |
-   | Owner | `ketanbj` |
+   | Owner | `armoriq0` |
    | Repository name | `openavt` |
    | Workflow filename | `release.yml` |
    | Environment name | `pypi` |
 
-3. In [GitHub Actions variables](https://github.com/ketanbj/openavt/settings/variables/actions),
+3. In [GitHub Actions variables](https://github.com/armoriq0/openavt/settings/variables/actions),
    add a **repository variable**, not a secret: **`RELEASE_ENABLED` = `true`**.
 4. Run **Actions → Release → Run workflow**, choose **`main`**, and uncheck
    **Build and test without creating tags or publishing** to publish the current
@@ -61,6 +61,12 @@ the next run resumes that exact version and source before selecting another vers
 `pypi` job uses OIDC Trusted Publishing and the built-in `GITHUB_TOKEN`.
 The pending publisher creates the project on first upload; it does not reserve
 its name. [PyPI's setup guide](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
+
+For an existing PyPI project transferred to a new GitHub owner, update the
+project's Trusted Publishers to match the current owner and repository above.
+Verify that the `pypi` environment and `RELEASE_ENABLED` variable are still
+configured before permitting another publishing run. A repository transfer does
+not itself update PyPI's publisher configuration.
 
 ## Test without publishing
 

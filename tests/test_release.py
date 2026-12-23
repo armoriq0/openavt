@@ -101,13 +101,13 @@ def trusted_run():
         "event": "push",
         "head_branch": "main",
         "head_sha": "good",
-        "head_repository": {"full_name": "ketanbj/openavt"},
+        "head_repository": {"full_name": "armoriq0/openavt"},
         "conclusion": "success",
     }
 
 
 def test_successful_main_ci():
-    assert release.successful_ci(trusted_run(), "good", "ketanbj/openavt")
+    assert release.successful_ci(trusted_run(), "good", "armoriq0/openavt")
 
 
 @pytest.mark.parametrize(
@@ -123,7 +123,7 @@ def test_successful_main_ci():
 )
 def test_untrusted_or_failed_ci_cannot_publish(field, value):
     run = trusted_run() | {field: value}
-    assert not release.successful_ci(run, "good", "ketanbj/openavt")
+    assert not release.successful_ci(run, "good", "armoriq0/openavt")
 
 
 def remote(name, digest):
@@ -170,7 +170,7 @@ def test_attestation_sidecar_cannot_replace_a_missing_distribution(tmp_path):
 
 def stage_fixture(tmp_path, monkeypatch, *, existing=False):
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("GITHUB_REPOSITORY", "ketanbj/openavt")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "armoriq0/openavt")
     directory = tmp_path / "dist"
     directory.mkdir()
     names = ["openavt-0.1.0-py3-none-any.whl", "openavt-0.1.0.tar.gz"]
@@ -230,7 +230,7 @@ def stage_fixture(tmp_path, monkeypatch, *, existing=False):
                 (destination / name).write_bytes(data)
         elif args[:2] == ["gh", "api"]:
             assert args[-1].startswith(
-                "https://uploads.github.com/repos/ketanbj/openavt/releases/123/assets?name="
+                "https://uploads.github.com/repos/armoriq0/openavt/releases/123/assets?name="
             )
             source = Path(args[args.index("--input") + 1])
             assert source.name not in state["assets"]
@@ -281,12 +281,12 @@ def test_draft_lookup_uses_paginated_listing_not_published_tag_endpoint(monkeypa
         return [{"tag_name": "v0.1.0", "draft": True, "id": 410055240}]
 
     monkeypatch.setattr(release, "api", api)
-    assert release.find_release("ketanbj/openavt", "v0.1.0")["id"] == 410055240
+    assert release.find_release("armoriq0/openavt", "v0.1.0")["id"] == 410055240
     assert len(calls) == 2
 
 
 def test_resume_reserved_version_preserves_original_source_and_checks_its_ci(tmp_path, monkeypatch):
-    monkeypatch.setenv("GITHUB_REPOSITORY", "ketanbj/openavt")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "armoriq0/openavt")
     monkeypatch.setenv("RELEASE_ENABLED", "true")
     monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
     monkeypatch.setenv("TARGET_SHA", "new-main")
@@ -327,7 +327,7 @@ def test_create_api_preserves_json_boolean_types(monkeypatch):
         return SimpleNamespace(returncode=0, stdout='{"id": 123}', stderr="")
 
     monkeypatch.setattr(release.subprocess, "run", run)
-    assert release.api("repos/ketanbj/openavt/releases", draft=True, generate_release_notes=True) == {
+    assert release.api("repos/armoriq0/openavt/releases", draft=True, generate_release_notes=True) == {
         "id": 123
     }
     assert json.loads(captured["input"]) == {"draft": True, "generate_release_notes": True}

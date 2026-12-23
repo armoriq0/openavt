@@ -6,7 +6,7 @@ Requires Python 3.11+ and `uv`. The older `live` and `loopback` demos also need
 the `openssl` executable. The demos are tested on Linux and macOS. Run these commands from a checkout:
 
 ```sh
-git clone https://github.com/ketanbj/openavt.git
+git clone https://github.com/armoriq0/openavt.git
 cd openavt
 ```
 

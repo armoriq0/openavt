@@ -9,7 +9,7 @@ The SDK/provider-adapter milestone recorded **155 automated tests passing locall
 on macOS/Python 3.13. The current CI matrix runs the checked-out suite on
 Linux/Python 3.11, Linux/Python 3.13 and macOS/Python 3.13.
 
-The older [October 11 main CI run](https://github.com/ketanbj/openavt/actions/runs/38150046644)
+The older [October 11 main CI run](https://github.com/armoriq0/openavt/actions/runs/38150046644)
 verified the preceding 75-test release; it does not attest to these new changes.
 
 ## QUIC milestone (October 30, 2026)

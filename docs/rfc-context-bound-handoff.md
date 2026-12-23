@@ -12,7 +12,7 @@ Can the existing authenticated voice request and authorization boundary contribu
 - Bind a fresh handoff challenge and composition profile digest to a server-issued, signed assertion following successful verification. Include a distinct issuer, modality, validity window and nonce. Do not export raw audio, session secrets or the owner grant.
 - Define the narrow assertion semantics: an authenticated protected voice request matching the recorded context was observed. TLS/QUIC authentication does not prove speaker intent, physical presence or that an external action completed.
 - Re-appraise the receiving side's grant independently for its exact action. Do not treat an allowed voice response, a successful transport connection or an unknown request outcome as an authorization token.
-- Keep existing voice-only request handling unchanged. The first shared composition experiment is sight+tactile; voice mapping is a separate increment governed by the [umbrella RFC](https://github.com/ketanbj/open-modality-trust/blob/research/context-bound-handoff-20261208/docs/rfc-context-bound-handoff.md).
+- Keep existing voice-only request handling unchanged. The first shared composition experiment is sight+tactile; voice mapping is a separate increment governed by the [umbrella RFC](https://github.com/armoriq0/open-modality-trust/blob/main/docs/rfc-context-bound-handoff.md).
 
 ## Acceptance and evaluation
 
