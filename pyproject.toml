@@ -23,9 +23,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/ketanbj/openavt"
-Repository = "https://github.com/ketanbj/openavt"
-Issues = "https://github.com/ketanbj/openavt/issues"
+Homepage = "https://github.com/armoriq0/openavt"
+Repository = "https://github.com/armoriq0/openavt"
+Issues = "https://github.com/armoriq0/openavt/issues"
 
 [project.optional-dependencies]
 authority = ["cryptography>=46,<51"]

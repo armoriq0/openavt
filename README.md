@@ -1,9 +1,9 @@
 # OpenAVT
 
-[![CI](https://github.com/ketanbj/openavt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ketanbj/openavt/actions/workflows/ci.yml)
+[![CI](https://github.com/armoriq0/openavt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/armoriq0/openavt/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/openavt.svg)](https://pypi.org/project/openavt/)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
-[![Apache 2.0](https://img.shields.io/github/license/ketanbj/openavt)](LICENSE)
+[![Apache 2.0](https://img.shields.io/github/license/armoriq0/openavt)](LICENSE)
 [![Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](#scope)
 
 **Closing the Voice-to-Business trust gap. TLS over voice, built for agents.**

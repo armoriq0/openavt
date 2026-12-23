@@ -9,7 +9,7 @@ Every call authenticated both peers and delivered a protected request/response.
 
 | Experiment | Full mTLS handshake | Evidence |
 | --- | ---: | --- |
-| `main` Linux CI, 5 fresh PCM calls, October 11, 2026 | **0.561 s median · 0.581 s max** | [JSON](performance/pcm-ci-main.json) · [CI run](https://github.com/ketanbj/openavt/actions/runs/38150046644) |
+| `main` Linux CI, 5 fresh PCM calls, October 11, 2026 | **0.561 s median · 0.581 s max** | [JSON](performance/pcm-ci-main.json) · [CI run](https://github.com/armoriq0/openavt/actions/runs/38150046644) |
 | Two OpenAI agents, AVA enrollment and customer delegation | **0.623 s** | [JSON](authority-verification.json) |
 | Installed wheel, AVA demo without OpenAI | **0.582 s** | [JSON](authority-verification.json) |
 | Earlier macOS PCM benchmark, 20 fresh calls | 0.621 s median · 0.624 s max | [JSON](performance/pcm-20-calls.json) |
@@ -17,7 +17,9 @@ Every call authenticated both peers and delivered a protected request/response.
 The CI run used Linux x86_64, Python 3.13.16, OpenSSL 3.0.13, aiortc 1.15.0 and
 PyAV 17.1.0. All five calls had fresh P-256 certificates and TLS contexts,
 no session reuse, no retries and no bad modem frames. Environment details and
-per-call timings are in the JSON. The older 20-call run is a separate macOS sample.
+per-call timings are in the JSON. The archived CI report retains the repository
+URL recorded at measurement time; the link above resolves the same run under
+the current organization. The older 20-call run is a separate macOS sample.
 
 ## Reproduce
 
