@@ -19,7 +19,7 @@ PyAV 17.1.0. All five calls had fresh P-256 certificates and TLS contexts,
 no session reuse, no retries and no bad modem frames. Environment details and
 per-call timings are in the JSON. The archived CI report retains the repository
 URL recorded at measurement time; the link above resolves the same run under
-the current organization. The older 20-call run is a separate macOS sample.
+the current repository owner. The older 20-call run is a separate macOS sample.
 
 ## Reproduce
 
